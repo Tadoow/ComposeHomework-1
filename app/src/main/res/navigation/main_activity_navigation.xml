@@ -9,7 +9,7 @@
         android:id="@+id/navigation_main"
         android:name="ru.otus.marketsample.MainFragment"
         android:label="@string/title_main"
-        tools:layout="@layout/fragment_product_list" />
+        tools:layout="@layout/fragment_main" />
 
     <fragment
         android:id="@+id/product_details"
@@ -21,7 +21,6 @@
         android:id="@+id/action_main_to_details"
         app:destination="@id/product_details"
         app:enterAnim="@anim/nav_default_enter_anim"
-        app:exitAnim="@anim/nav_default_exit_anim"
-        />
+        app:exitAnim="@anim/nav_default_exit_anim" />
 
 </navigation>

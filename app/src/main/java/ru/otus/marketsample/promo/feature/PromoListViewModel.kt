@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
-import ru.otus.marketsample.promo.domain.ConsumePromosUseCase
 import ru.otus.marketsample.R
+import ru.otus.marketsample.promo.domain.ConsumePromosUseCase
 
 class PromoListViewModel(
     private val promoStateFactory: PromoStateFactory,
@@ -32,12 +32,13 @@ class PromoListViewModel(
                 promos.map(promoStateFactory::map)
             }
             .onStart {
-                _state.update { screenState -> screenState.copy(isLoading = true) }
+                _state.update { screenState -> screenState.copy(isLoading = !screenState.isRefreshing) }
             }
             .onEach { promoListState ->
                 _state.update { screenState ->
                     screenState.copy(
                         isLoading = false,
+                        isRefreshing = false,
                         promoListState = promoListState,
                     )
                 }
@@ -46,6 +47,8 @@ class PromoListViewModel(
                 _state.update { screenState ->
                     screenState.copy(
                         hasError = true,
+                        isLoading = false,
+                        isRefreshing = false,
                         errorProvider = { context -> context.getString(R.string.error_wile_loading_data) }
                     )
                 }
@@ -54,6 +57,7 @@ class PromoListViewModel(
     }
 
     fun refresh() {
+        _state.update { screenState -> screenState.copy(isRefreshing = true) }
         requestPromos()
     }
 

@@ -2,7 +2,8 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.kotlinxSerialization)
-    alias(libs.plugins.kapt)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
@@ -34,10 +35,18 @@ android {
     }
     buildFeatures {
         viewBinding true
+        compose = true
     }
 }
 
 dependencies {
+    def composeBom = platform(libs.androidx.compose.bom)
+    implementation composeBom
+
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.ui.preview
+    debugImplementation libs.androidx.compose.ui
+
     implementation project(":common:di")
     implementation project(":common:formatters")
     implementation project(":common:ui")
@@ -52,10 +61,12 @@ dependencies {
     implementation libs.lifecycle.livedata.ktx
     implementation libs.lifecycle.viewmodel.ktx
     implementation libs.fragment.ktx
+    implementation libs.fragment.compose
     implementation libs.lifecycle.runtime.ktx
     implementation libs.navigation.fragment.ktx
     implementation libs.navigation.ui.ktx
-    implementation libs.coil
+    implementation libs.coil.compose
+    implementation libs.coil.network
     implementation libs.gson
     implementation libs.bundles.network
     implementation libs.kotlin.serialization
@@ -64,7 +75,7 @@ dependencies {
     implementation libs.androidx.datastore.preferences
 
     implementation libs.dagger
-    kapt libs.daggerCompiler
+    ksp libs.daggerCompiler
 
     testImplementation libs.junit
     androidTestImplementation libs.androidx.test.ext.junit
