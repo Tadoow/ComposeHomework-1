@@ -4,11 +4,15 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.fragment.compose.content
+import androidx.navigation.fragment.findNavController
 import ru.otus.marketsample.MarketSampleApp
+import ru.otus.marketsample.R
 import ru.otus.marketsample.products.feature.di.DaggerProductListComponent
+import ru.otus.marketsample.products.feature.ui.ProductListScreen
 import javax.inject.Inject
 
 class ProductListFragment : Fragment() {
@@ -34,6 +38,11 @@ class ProductListFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ) = content {
-        ProductListScreen(viewModel)
+        ProductListScreen(viewModel = viewModel) { productId ->
+            parentFragment?.parentFragment?.findNavController()?.navigate(
+                resId = R.id.action_main_to_details,
+                args = bundleOf("productId" to productId),
+            )
+        }
     }
 }

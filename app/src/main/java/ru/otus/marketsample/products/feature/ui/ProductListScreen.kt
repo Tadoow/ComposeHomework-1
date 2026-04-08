@@ -1,6 +1,5 @@
-package ru.otus.marketsample.products.feature
+package ru.otus.marketsample.products.feature.ui
 
-import android.app.Activity
 import android.widget.Toast
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
@@ -15,14 +14,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.os.bundleOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.findNavController
-import ru.otus.marketsample.R
-import ru.otus.marketsample.products.feature.ui.ProductListItem
+import ru.otus.marketsample.products.feature.ProductListViewModel
 
 @Composable
-fun ProductListScreen(viewModel: ProductListViewModel) {
+fun ProductListScreen(
+    viewModel: ProductListViewModel,
+    onProductListItemClick: (String) -> Unit,
+) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
@@ -58,14 +57,9 @@ fun ProductListScreen(viewModel: ProductListViewModel) {
                                 product = product,
                                 modifier = Modifier.clickable(
                                     interactionSource = null,
-                                    indication = null
-                                ) {
-                                    (context as? Activity)?.findNavController(R.id.nav_host_activity_main)
-                                        ?.navigate(
-                                            resId = R.id.action_main_to_details,
-                                            args = bundleOf("productId" to product.id),
-                                        )
-                                }
+                                    indication = null,
+                                    onClick = { onProductListItemClick(product.id) }
+                                )
                             )
                         }
                     }

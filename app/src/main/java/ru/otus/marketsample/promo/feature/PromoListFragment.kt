@@ -9,6 +9,7 @@ import androidx.fragment.app.viewModels
 import androidx.fragment.compose.content
 import ru.otus.common.di.findDependencies
 import ru.otus.marketsample.promo.feature.di.DaggerPromoComponent
+import ru.otus.marketsample.promo.feature.ui.PromoListScreen
 import javax.inject.Inject
 
 class PromoListFragment : Fragment() {

@@ -1,4 +1,4 @@
-package ru.otus.marketsample.promo.feature
+package ru.otus.marketsample.promo.feature.ui
 
 import android.widget.Toast
 import androidx.compose.animation.Crossfade
@@ -14,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import ru.otus.marketsample.promo.feature.ui.PromoListItem
+import ru.otus.marketsample.promo.feature.PromoListViewModel
 
 @Composable
 fun PromoListScreen(viewModel: PromoListViewModel) {

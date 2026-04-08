@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import ru.otus.common.ui.discountShape
 import ru.otus.marketsample.products.feature.ProductState
 
 @Composable
@@ -105,32 +106,7 @@ private fun ProductListItemAsyncImage(
             Text(
                 modifier = Modifier
                     .padding(8.dp)
-                    .background(
-                        brush = Brush.linearGradient(
-                            listOf(
-                                colorResource(ru.otus.common.ui.R.color.purple_200),
-                                colorResource(ru.otus.common.ui.R.color.purple_500)
-                            ),
-                            start = Offset.Infinite.copy(x = 0f),
-                            end = Offset.Infinite.copy(y = 0f)
-                        ),
-                        shape = RoundedCornerShape(
-                            topEnd = 10.dp,
-                            topStart = 40.dp,
-                            bottomEnd = 40.dp,
-                            bottomStart = 40.dp,
-                        )
-                    )
-                    .border(
-                        width = 2.dp,
-                        color = colorResource(ru.otus.common.ui.R.color.white),
-                        shape = RoundedCornerShape(
-                            topEnd = 10.dp,
-                            topStart = 40.dp,
-                            bottomEnd = 40.dp,
-                            bottomStart = 40.dp,
-                        )
-                    )
+                    .discountShape()
                     .padding(horizontal = 10.dp, vertical = 4.dp)
                     .align(Alignment.TopEnd),
                 text = discount,
