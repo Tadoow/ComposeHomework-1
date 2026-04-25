@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -18,12 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import ru.otus.common.ui.discountShape
 import ru.otus.marketsample.details.feature.DetailsViewModel
 
 @Composable
@@ -31,7 +30,10 @@ fun DetailsScreen(viewModel: DetailsViewModel) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
-    Crossfade(targetState = uiState) { screenState ->
+    Crossfade(
+        modifier = Modifier.systemBarsPadding(),
+        targetState = uiState
+    ) { screenState ->
         when {
             screenState.isLoading -> {
                 Box(
@@ -81,7 +83,7 @@ fun DetailsScreen(viewModel: DetailsViewModel) {
                         modifier = Modifier
                             .padding(14.dp)
                             .align(Alignment.End),
-                        text = uiState.detailsState.price,
+                        text = "${uiState.detailsState.price} руб",
                         fontSize = 18.sp,
                         color = colorResource(ru.otus.common.ui.R.color.purple_500),
                     )
@@ -93,7 +95,7 @@ fun DetailsScreen(viewModel: DetailsViewModel) {
                     ) {
                         Text(
                             modifier = Modifier.padding(14.dp),
-                            text = "Add to cart",
+                            text = "Add to cart".uppercase(),
                             fontSize = 18.sp
                         )
                     }

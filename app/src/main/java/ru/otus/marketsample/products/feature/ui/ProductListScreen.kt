@@ -20,7 +20,7 @@ import ru.otus.marketsample.products.feature.ProductListViewModel
 @Composable
 fun ProductListScreen(
     viewModel: ProductListViewModel,
-    onProductListItemClick: (String) -> Unit,
+    onProductItemClick: (String) -> Unit,
 ) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -58,7 +58,7 @@ fun ProductListScreen(
                                 modifier = Modifier.clickable(
                                     interactionSource = null,
                                     indication = null,
-                                    onClick = { onProductListItemClick(product.id) }
+                                    onClick = { onProductItemClick(product.id) }
                                 )
                             )
                         }

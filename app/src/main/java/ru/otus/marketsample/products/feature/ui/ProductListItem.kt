@@ -1,7 +1,6 @@
 package ru.otus.marketsample.products.feature.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,8 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
@@ -79,7 +76,7 @@ fun ProductListItem(
                 color = colorResource(ru.otus.common.ui.R.color.purple_500),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                text = product.price
+                text = "${product.price} руб"
             )
         }
     }
@@ -127,7 +124,7 @@ private fun ProductListItemPreview() {
         id = "productListItemId",
         name = "Product Name",
         image = "https://example.com/image.jpg",
-        price = "2000 руб",
+        price = "2000",
         hasDiscount = true,
         discount = "-20%"
     )
