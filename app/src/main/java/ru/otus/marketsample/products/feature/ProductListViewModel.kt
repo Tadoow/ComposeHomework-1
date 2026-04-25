@@ -2,6 +2,7 @@ package ru.otus.marketsample.products.feature
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,7 +39,7 @@ class ProductListViewModel(
                     screenState.copy(
                         isLoading = false,
                         isRefreshing = false,
-                        productListState = productListState,
+                        productListState = productListState.toImmutableList(),
                     )
                 }
             }
